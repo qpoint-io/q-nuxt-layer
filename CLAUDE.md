@@ -7,7 +7,7 @@ Shared components, design tokens, and CSS for Qpoint projects. Distributed as a 
 - Published to **GitHub Packages** as `@qpoint-io/q-nuxt-layer`
 - `"main": "./nuxt.config.ts"` — required for Nuxt to resolve the layer from node_modules
 - `"exports"` — sub-path exports for non-Nuxt consumers (see [Vue Export](#vue-export-for-non-nuxt-projects) below)
-- `"files"` whitelist: `components/`, `composables/`, `assets/css/shared.css`, `tailwind.config.js`, `nuxt.config.ts`, `vue/`
+- `"files"` whitelist: `components/`, `composables/`, `plugins/`, `utils/`, `assets/`, `tokens/`, `tailwind.config.js`, `nuxt.config.ts`, `vue/`
 
 ## Shared Components
 
@@ -44,7 +44,37 @@ Auto-imported with the `Ux` prefix:
 | `UxPageTitle` | Page header: optional breadcrumb trail + large title, hairline underline; `right`/`far-right`/`chin`/`chin-right` slots, `backText` + `@back`. Nuxt-only (`<NuxtLink>`) |
 | `UxStickyBand` | Backing strip behind the page's pinned controls (c104): mount once at the top of the layout's content column; shows (page tone + hairline, `--q-sticky-top` tall) while a band member is pinned, transparent at rest. See `useStickyBand` |
 | `UxOverflowX` | Horizontal scroll only when needed (c104): wrap a table instead of a hand-rolled `overflow-x-auto` div. Fits → no overflow, so sticky table headers pin to the page; overflows → scrolls sideways and resets `--q-sticky-top` inside |
+| `UxCombobox` | A text input with a filtered suggestion list: choose from a catalog or type any value; grouped options, `detail` beside each, `inline` (sizes to its text inside a sentence row) and `mono`; v-model changes on commit only. From design c165 (the Rule Kit's field picker) |
+| `UxJsonTree` | Collapsible JSON tree, extracted from qdash's `lib/JsonTree.vue`: containers open to `expandedDepth`, child-count badges, an oversize root falls back to text; `marks` (tinted rows with notes), `missing` (dashed rows for paths the record lacks), `selected` + `select`. From design c165 |
+| `UxCodeEditor` | A textarea over a painted copy of its text (Kamal's rulekit playground editor, ported): line numbers, `segments` and `marks` from the consumer, `errorAt`, a completion menu (`complete(value, caret)`); exposes `focus()` and `setSelection()`. Language-agnostic: the consumer paints. From design c165 |
 | `UxSvgPlate` | White backing plate for art drawn only for light backgrounds (blog diagrams, third-party logos, archive exports): transparent in light, white under `.dark` or a `provideThemeMode('dark')` context. Fills its container width, art scales to fit; width cap, inset and corners are the consumer's Tailwind classes (`max-w-3xl p-2 rounded-6`); `src` renders an `<img>` (use it for Illustrator exports — their `.cls-N` styles leak when inlined), else the default slot |
+
+### Rule Kit (`components/rule/`, logic in `utils/rulekit/`)
+
+Design c165 (2026-11-23): one rulekit rule as one string, written at three levels (chips, builder, source) and explained in its host's words, on the sensor's own rule engine. Every component takes the rule as a string (v-model where it edits) and reads one **context** from its host: the fields and their types, the functions and macros, the words for each status, and the limits of the host's engine. **The layer ships no engine** (c165 C2): the consumer provides one, built from rulekit's WASM bridge, with `app.provide(RULE_ENGINE, createEngine(loadBridge))` (or `provideRuleEngine(engine)` in a subtree); components read it with `useRuleEngine()`. Without one, RuleText still draws (a lexer paints it) and the editing components say the engine is missing. Import the logic explicitly from `$layer/utils/rulekit/<file>` (it is not auto-imported).
+
+| Component | Description |
+|-----------|-------------|
+| `RuleText` | A rule as highlighted text, inline or `block`; with a `trace`, each condition tinted by its status |
+| `RuleStatus` | One of the six statuses (passed, failed, missing, error, pruned, unknown) as a mark and the host's word; `pill`, `markOnly` |
+| `RuleSentence` | The rule in plain words, by template from its tree ("A file written, where file.name is production.yaml.") |
+| `RuleFieldPicker` | A field from the context's catalog (only the fields the rule's kind carries), on UxCombobox; a typed path is allowed |
+| `RuleOperatorPicker` | The operators that fit a field's type, in plain meaning, narrowed by the context's limits |
+| `RuleValueInput` | One input that follows the field's type: text, number, flag, a list for `in`, a pattern with flags, another field |
+| `RuleCondition` | One row, field · operator · value, with the record's value, can't tell, a type mismatch, the lint's word. Inside RuleBuilder only |
+| `RuleGroup` | And/or groups, nested, negated, dragged; offers only what the host's engine runs. Inside RuleBuilder only |
+| `RuleBuilder` | The rule as a tree (v-model); the kind first when the context has kinds; `record` evaluates it, `limits` constrains it; every edit checked by the engine |
+| `RuleChips` | The bar form: a flat and of is / is not / one of as chips; whatever else as one chip of its own text (`open`); `format-value` for ids shown as names |
+| `RuleEditor` | The source on UxCodeEditor: engine-painted, catalog completion, the syntax error at its place, the lint underlined, format, undo/redo |
+| `RuleSyntaxCard` | The cheat sheet in a popover, with the context's own functions and macros |
+| `RuleVerdict` | A result in the host's words: the status, then the context's sentence (the fields a can't-tell lacked, an error's reason); `lg` / `md` / `sm` |
+| `RuleWhy` | The conditions that decided a result, one or two lines, each with what the record held and a mismatch said as itself; `inline` for a row; `omitKind` leaves out the kind's own guard in a list whose rows say their kind |
+| `RuleTrace` | The steps as a read-only tree with statuses: the deciding path open, the rest folded ("didn't decide", "not checked"); `open="all"` |
+| `RuleRecord` | The record as what the rule read (values, statuses, descriptions; missing fields as empty rows), the whole record a tab away (`#record` slot, or `editable` JSON) |
+| `RuleCases` | Named records with expected against now: changed ones marked, "9 of 11 as expected"; v-model the chosen case |
+| `RuleCheck` | Rule, record and how one decided the other, at three sizes (`line`, `card`, `bench`); a recorded `trace` wins over evaluating here; `omitKind` on the line. Kamal's playground, recomposed |
+
+`utils/rulekit/`: `engine.ts` (the bridge's protocol and `createEngine`), `inject.ts`, `useRule.ts` (the state behind any rule), `useCheck.ts` (the state behind a check: rule + record or a recorded trace → steps, why, reads), `deciding.ts` (the steps with the deciding path, a condition's reads and mismatch), `context.ts` and `case.ts` (the host's protocol), `operators.ts`, `chips.ts`, `words.ts`, `lint.ts`, `paint.ts`, `status.ts`, `builder.ts`, `filter.ts`, `useRuleFilter.ts`; and Kamal's `ast.ts`, `complete.ts`, `rule-model.ts`, `source-map.ts`, `highlight.ts`, ported unchanged from rulekit's `demo/src/lib` at `e463bae` (design's `scripts/c165-rulekit-check.mts` fails if they drift). Docs and demos: design's `/components/rule`.
 
 ### Icons (`components/icon/`)
 
@@ -200,6 +230,7 @@ Canonical source: `tailwind.config.js`. fontSize replaces Tailwind defaults (at 
 - `nuxt.config.ts` uses `join(currentDir, 'path')` with absolute paths — works from both sibling directories and node_modules
 - `tailwindcss.cssPath: false` — @tailwind directives are in `shared.css`
 - `components/` and `composables/` are explicitly registered via `components.dirs` and `imports.dirs`
+- `utils/` is not registered for auto-import by this config (Nuxt's own scan covers its top-level files); nested modules such as `utils/rulekit/` are imported explicitly through the `$layer` alias. Tailwind scans `utils/` too, since the Rule Kit's paint and status classes live there
 - Tailwind plugins (`@tailwindcss/forms`, `tailwindcss-animation-delay`) are dependencies (not devDeps) so they resolve from the package directory
 
 ## Vue Export for Non-Nuxt Projects
@@ -268,6 +299,17 @@ consumer repo.
 
 - The registry install is **not used for local dev** when `NUXT_LOCAL_LAYER=1` is set — layer changes are live via HMR; the published version matters for CI/production builds and TypeScript resolution
 - A stale `components/.nuxt/` or `components/node_modules/` dir will get packed into the publish (the `files` whitelist ships `components/` wholesale) — delete them if they appear
+
+### Migration notes — v0.9.41 (the Rule Kit, design c165, 2026-12-04)
+
+- **New:** the Rule Kit, `Rule*` components (twelve in Phase 1, six more in Phase 3) in `components/rule/` and its logic in `utils/rulekit/`; `UxCombobox`, `UxJsonTree` (qdash's `lib/JsonTree.vue`, extracted) and `UxCodeEditor` (Kamal's rulekit editor, ported). All additive.
+- **To use the Rule Kit, provide an engine** (`RULE_ENGINE` from `$layer/utils/rulekit/inject`): the layer ships no WASM. Design's lab builds rulekit's bridge with `scripts/sync-rulekit.sh` at the sensor's pin and provides it in `app/plugins/rulekit.ts`.
+- qdash can replace `components/lib/JsonTree.vue` with `UxJsonTree` (same props, plus `marks`, `missing`, `selected`); not done here.
+- `tailwind.config.js` content now includes `./utils/**/*.{js,ts}`.
+- **Phase 2 (the filter as a rule):** `utils/rulekit/filter.ts` (`evaluateRows`, `summarize`, `unknownLine`, `ruleFromQuery` for old `key=value` links) and `useRuleFilter.ts` (a page's rows through one rule, with the count of rows that couldn't be checked); `chips.ts` reads and writes an "is not" with an empty default, `(model ?? "") != "x"`, so a row without the field passes as it does today (`RuleChips` `missing-passes`); `RuleCondition` keeps that default and says so.
+- **The qdash port (c165 Phase 2):** `Filter` takes a **rule mode**: pass `v-model:rule` (with `ruleContext`, `ruleSuggest`, optional `ruleRecords`) and the bar draws `RuleChips` in place of the key columns, keeps the `when:` column and the sticky band, and its Filter button opens the new `FilterRuleModal` (the builder with a Source switch and, given records, the draft's count; nothing applies until Apply) in place of `FilterOldManage`. Without `rule` the bar is unchanged. `filterKeyDefs`' `formatVal` still reads a chip's values (`RuleChips` `format-value`). The engine gains `now()`, synchronous `parse`/`evaluate` once the bridge has loaded, for a filter that runs inside a computed list; a context field may be `single` (the host takes one value: the chip replaces). `ruleFromQuery` now writes old `.starts_with` / `.ends_with` / `.contains` params as case-blind patterns (`key matches /^x/i`, `/x$/i`, `/x/i`): on a list, rulekit's `contains` means "has the element" and `starts_with` takes no list, where qdash's filter tested each element's text, and the old grammar ignored case. The Filter button carries `data-filter-open` (its gear icon's inline style makes its text unusable as a hook).
+- **Phase 3 (the check):** six components, `RuleVerdict`, `RuleWhy`, `RuleTrace` (with its internal `RuleTraceStep`), `RuleRecord`, `RuleCases`, `RuleCheck` (Line, Card, Bench), and their logic, `deciding.ts` (the deciding path: an and that matched by every item, one that didn't by its first failing item; an or that matched by its first matching branch, one that didn't by every branch it checked; can't-tell by the items that couldn't) and `useCheck.ts`. `RuleStatus` gains `size="lg"`; `case.ts` exports `CaseLike`; `RuleCondition`'s type-mismatch wording moved to `deciding.ts` (`mismatchOf`), unchanged. All additive.
+- **Phase 4 (where it lands, design's lab, 2026-11-24):** two additive changes. `stepsOf(ast, tokens, trace, source?)`: with the rule it was parsed from, each step's text is the author's, sliced by its span (the engine's tree prints its own spelling: `matches` comes back as `=~`); `useCheck` passes it. `RuleWhy` and `RuleCheck` (line) gain `omitKind`: in a list whose rows already say their kind, the condition on the context's `kindField` alone is left out when others decided it too.
 
 ### Migration notes — v0.9.40 (NavJumpPills fits its container, 2026-11-13; UxModal above sticky bands, 2026-11-24)
 

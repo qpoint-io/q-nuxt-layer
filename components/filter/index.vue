@@ -44,7 +44,7 @@
       <!-- Empty state — only when there is nothing permanent to show: with a
            timeframe the table renders around the always-present `when:` pill. -->
       <div
-        v-else-if="filters.length === 0 && !hasTimeframe"
+        v-else-if="!ruleMode && filters.length === 0 && !hasTimeframe"
         role="button" tabindex="0"
         class="inline-flex items-center gap-3 rounded-[8px] rounded-bl-full rounded-tl-full border-2 border-blue bg-blue/10 cursor-pointer hover:bg-surface transition-colors"
         @click="startAdd" @keydown.enter.prevent="startAdd" @keydown.space.prevent="startAdd"
@@ -63,7 +63,20 @@
            would clip FilterItem's dropdown) — the first/last column instead
            round their own value fill to match the table's outer corners. -->
       <div v-else class="qf-bar inline-flex items-end gap-3">
+        <!-- Rule mode (design c165 C6): the filter is one rule; its chips stand where the key columns were, several
+             values under one key in one chip, whatever is too rich as one chip of its own text (which opens the builder). -->
+        <RuleChips
+          v-if="ruleMode"
+          :model-value="rule"
+          :context="ruleContext"
+          :suggest="ruleSuggest"
+          :format-value="ruleFormatValue"
+          missing-passes
+          @update:model-value="$emit('update:rule', $event)"
+          @open="openRuleBuilder"
+        />
         <div
+          v-if="!ruleMode"
           role="button" tabindex="0"
           class="flex flex-col gap-1.5 cursor-pointer shrink-0"
           @click="startAdd" @keydown.enter.prevent="startAdd" @keydown.space.prevent="startAdd"
@@ -78,7 +91,7 @@
              after it) so there's a single line per divider, not two stacked. -->
         <div class="inline-flex items-stretch rounded-b-6 border-x-1 border-b-1 border-stroke-strong">
           <FilterItem
-            v-for="(filter, i) in filters" :key="filter.key"
+            v-for="(filter, i) in (ruleMode ? [] : filters)" :key="filter.key"
             :class="i > 0 ? 'border-l-2 border-stroke-strong' : ''"
             :roundLeft="i === 0"
             :_key="filter.key"
@@ -101,15 +114,15 @@
             :valSuggestions="timeframeOptions.map((o) => o.value)"
             :formatVal="timeframeLabel"
             :removable="false"
-            :roundLeft="filters.length === 0"
-            :class="filters.length ? 'border-l-2 border-stroke-strong' : ''"
+            :roundLeft="ruleMode || filters.length === 0"
+            :class="!ruleMode && filters.length ? 'border-l-2 border-stroke-strong' : ''"
             @update:val="$emit('update:timeframeValue', $event)"
           />
 
           <div class="flex flex-col border-l-1 border-stroke-strong">
             <div class="flex items-end pb-1 text-12 font-bold tracking-[0.07em] text-content-subtle uppercase px-3 border-b-2 border-stroke-strong h-6" aria-hidden="true" />
             <div class="qf-wash flex items-stretch rounded-br-8">
-              <button type="button" class="qf-ink flex items-center gap-1 text-14 font-bold hover:text-grape px-3 " @click="openFilterManager">
+              <button type="button" class="qf-ink flex items-center gap-1 text-14 font-bold hover:text-grape px-3 " data-filter-open @click="ruleMode ? openRuleBuilder() : openFilterManager()">
                 <UxIcon id="gear" class="w-3.5" filled />
                 Filter
               </button>
@@ -121,6 +134,17 @@
 
       <!-- Modal — reuses the Phase-1 manage modal (FilterOldManage) until a v2 design lands.
            Both the ADD trigger and the Filter button open it; ADD also kicks off its add-row flow. -->
+      <!-- Rule mode: the rule's builder in place of the manage modal (design c165 C8) -->
+      <UxModal v-if="ruleMode" v-model:open="isRuleBuilding" :close-btn="false" :at-top="true">
+        <FilterRuleModal
+          v-if="isRuleBuilding"
+          :rule="rule"
+          :context="ruleContext"
+          :records="ruleRecords"
+          @close="isRuleBuilding = false"
+          @apply="(v) => { isRuleBuilding = false; $emit('update:rule', v) }"
+        />
+      </UxModal>
       <UxModal v-model:open="isManaging" :close-btn="false" :at-top="true">
         <FilterOldManage
           ref="manageRef"
@@ -176,10 +200,20 @@ const props = defineProps({
   // In a band with a title (design c106), drop the label rows (and ADD) while
   // the band is compact — values only, so the band stays short.
   bandCompact   : { type: Boolean, default: true },
+  // Rule mode (design c165 Phase 2): the filter's value as one rulekit rule, v-model:rule. Given, the bar draws
+  // the rule's chips (RuleChips) in place of the key columns and the Filter button opens the rule's builder
+  // (FilterRuleModal); keyValFilters and the manage modal are not used. Needs a rule engine from the host
+  // (RULE_ENGINE, $layer/utils/rulekit/inject). ruleContext: the keys, their types and words; ruleSuggest: a
+  // key's values; ruleRecords: rows as the rule reads them, for the builder's count before it applies.
+  rule          : { type: String, default: undefined },
+  ruleContext   : { type: Object, default: undefined },
+  ruleSuggest   : { type: Function, default: undefined },
+  ruleRecords   : { type: Array, default: undefined },
 })
 
 const emit = defineEmits([
   'update:keyValFilters',
+  'update:rule',
   'update:timeframeValue',
   'requestKeySuggestions',
   'requestValSuggestions',
@@ -250,6 +284,12 @@ const timeframeLabel = (v) => props.timeframeOptions?.find((o) => String(o.value
 
 // Modal state
 const isManaging = ref(false)
+// rule mode (design c165)
+const ruleMode = computed(() => props.rule !== undefined)
+const isRuleBuilding = ref(false)
+const openRuleBuilder = () => { isRuleBuilding.value = true }
+// a key's formatVal (qdash's agent eid → name) reads its chip's values the same way
+const ruleFormatValue = (field, v) => props.filterKeyDefs?.find((d) => d.key === field)?.formatVal?.(v) ?? v
 const manageRef = ref(null)
 
 // Embed mode ref

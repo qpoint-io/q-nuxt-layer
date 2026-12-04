@@ -5,6 +5,7 @@ export default {
   content: [
     './components/**/*.{js,vue,ts}',
     './composables/**/*.{js,ts}',
+    './utils/**/*.{js,ts}', // c165: the Rule Kit's paint and status classes live in utils/rulekit/
     './assets/**/*.css',
   ],
 
