@@ -20,6 +20,9 @@ Auto-imported with the `Ux` prefix:
 | `UxButton` | Filled/stroke variants, loading spinner |
 | `UxInput` | Form wrapper with label, hint, error, help modal |
 | `UxModal` | Headless UI dialog with transitions (peer dep: `@headlessui/vue`) |
+| `UxCommandPalette` | Command palette: ⌘K (Ctrl+K off a Mac) opens a modal box; type to filter, Enter runs. Lists what pages registered (`useCommands`, `UxCommand`) unless given `commands`; `hotkey`, `shortcuts`, `recentCount`; emits `commandTriggered(text)`. Mount one per app |
+| `UxCommandPanel` | The palette's box and list, inline: fuzzy matching with bold letters, shortcut chips, Recent first, "No matching commands" / "No commands on this page"; APG combobox |
+| `UxCommand` | A page's command, in its template: `text`, `shortcut?`; registered while mounted, emits `commandTriggered` when run |
 | `UxToggle` | CSS toggle switch, 5 size variants |
 | `UxTag` | Removable chip, grape/warn variants |
 | `UxCopyBtn` | Copy-to-clipboard with visual feedback |
@@ -299,6 +302,11 @@ consumer repo.
 
 - The registry install is **not used for local dev** when `NUXT_LOCAL_LAYER=1` is set — layer changes are live via HMR; the published version matters for CI/production builds and TypeScript resolution
 - A stale `components/.nuxt/` or `components/node_modules/` dir will get packed into the publish (the `files` whitelist ships `components/` wholesale) — delete them if they appear
+
+### Migration notes — v0.9.42 (design c177 command palette, 2026-12-05)
+
+- **New `UxCommandPalette`, `UxCommandPanel`, `UxCommand` and `useCommands()`.** Mount one `<UxCommandPalette />` per app (design: `app.vue`, inside `<ClientOnly>`). A page offers a command with `<UxCommand text="Show Fidelity Slider" @command-triggered="…" />`, or `useCommands().register([...])` and `onCommand(fn)` in script. ⌘K / Ctrl+K opens it on every page; a command's `shortcut` (`'mod+shift+f'`, `mod` = ⌘ on a Mac, Ctrl elsewhere) runs it while the palette is closed. Nothing changes for apps that don't mount it.
+- **Found while building:** `shared.css` styles every `input[type="text"]` (border, surface) with a selector that outranks utilities; a borderless input needs `!border-0 !bg-transparent`, as UxCommandPanel's does.
 
 ### Migration notes — v0.9.41 (the Rule Kit, design c165, 2026-12-04)
 
