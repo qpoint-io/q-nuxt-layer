@@ -59,7 +59,7 @@
         <input
           type="checkbox"
           name="remember"
-          class="rounded-4 border-stroke-strong bg-surface"
+          class="rounded-4 border-stroke-strong bg-surface checked:border-primary checked:bg-primary"
           :checked="remember"
           @change="emit('update:remember', $event.target.checked)"
         />
