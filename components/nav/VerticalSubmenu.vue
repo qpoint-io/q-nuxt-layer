@@ -72,7 +72,7 @@ const emit = defineEmits(['update:open'])
 
 provide('navSubmenu', computed(() => ({ weight: props.subWeight, size: props.subSize, gap: props.subGap })))
 
-const route = useRoute()
+const { path: hostPath } = useHost()
 const listId = `nav-sub-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
 const prefixes = computed(() => {
@@ -85,7 +85,7 @@ const prefixes = computed(() => {
 const routeMatches = computed(() =>
   prefixes.value.some((p) => {
     const base = p.replace(/\/+$/, '') || '/'
-    return route.path === base || route.path.startsWith(base === '/' ? '/' : `${base}/`)
+    return hostPath.value === base || hostPath.value.startsWith(base === '/' ? '/' : `${base}/`)
   })
 )
 

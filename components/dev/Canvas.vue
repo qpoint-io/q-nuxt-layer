@@ -75,7 +75,7 @@
     return str.toUpperCase()
   })
 
-  useHead({
+  useHost().head({
     link: [
       { rel:"stylesheet", href:"https://use.typekit.net/vzp0gfh.css" },
     ]

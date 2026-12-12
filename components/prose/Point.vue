@@ -45,7 +45,7 @@
       <div
         v-if="image"
         :class="[
-          'flex-shrink-0',
+          'shrink-0',
           // Width classes based on layout
           layout === '[..][++]' || layout === '[++][..]' ? 'flex-1' : '',
           layout === '[.][+++]' || layout === '[+++][.]' ? 'flex-1' : '',
@@ -63,7 +63,7 @@
       <div
         v-if="images"
         :class="[
-          'flex-shrink-0',
+          'shrink-0',
           layout === '[..][++]' || layout === '[++][..]' ? 'flex-1' : '',
           layout === '[.][+++]' || layout === '[+++][.]' ? 'flex-1' : '',
           layout === '[++++]'                            ? 'flex-1' : '',

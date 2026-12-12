@@ -12,7 +12,7 @@
     <!-- Attribution -->
     <div class="flex items-center gap-4">
       <!-- Photo -->
-      <div v-if="photo" class="flex-shrink-0">
+      <div v-if="photo" class="shrink-0">
         <img
           :src="photo"
           :alt="name"

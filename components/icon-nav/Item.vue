@@ -1,5 +1,5 @@
 <template>
-  <nuxt-link
+  <UxHostLink
     :to="to"
     class="_left-nav-link flex items-center gap-4 px-2 min-h-8 group cursor-pointer hover:text-primary text-content"
     :class="urlMatches([basePath]) ? 'link-active' : ''"
@@ -16,7 +16,7 @@
     >
       {{ title }}
     </div>
-  </nuxt-link>
+  </UxHostLink>
 </template>
 
 <style>
@@ -47,7 +47,7 @@ const props = defineProps({
 })
 
 // compute the path as it changes
-const path = computed(() => useRoute()?.path)
+const { path } = useHost()
 
 // helper to determine if the url is found in the path
 const urlMatches = (matches) => {

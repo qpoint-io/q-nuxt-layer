@@ -4,13 +4,13 @@
        submenu's subWeight / subSize / subGap (med 13, 1px gap by default). -->
   <div :class="`group ${isSub ? `${subWeight} italic` : 'font-semi'} ${fontSize} whitespace-nowrap select-none flex relative`">
     <!-- If it's a nuxt link -->
-    <nuxt-link v-if="to" :to="to"
+    <UxHostLink v-if="to" :to="to"
       class="vertical-link w-full"
       :class="{ active, sub: isSub }"
       :style="subPad"
     >
       <slot/>
-    </nuxt-link>
+    </UxHostLink>
     <!-- else if it's a link -->
     <a :href="href" :target="target" v-else-if="href"
       class="vertical-link"

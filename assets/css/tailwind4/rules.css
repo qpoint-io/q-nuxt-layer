@@ -1,0 +1,86 @@
+/* GENERATED from shared.css by scripts/build-tailwind4-css.mjs. Do not edit: edit shared.css and run `npm run css:tw4`.
+   The shared class rules and transitions: everything in shared.css but its element rules. */
+
+@layer utilities {
+  /* ── Button variants ──────────────────────────────────────────────── */
+
+  .btn-cancel {
+    @apply border-stroke-strong border-2 text-content-muted bg-transparent;
+  }
+  .btn-cancel:hover {
+    @apply hover:bg-transparent hover:border-primary;
+  }
+
+  .btn-danger-outline {
+    @apply border-1 border-warn text-warn bg-transparent;
+  }
+  .btn-danger-outline:hover {
+    @apply hover:bg-transparent hover:border-content;
+  }
+
+  .btn-danger {
+    @apply bg-warn;
+  }
+  .btn-danger:hover {
+    @apply hover:bg-content;
+  }
+
+  .btn-outline {
+    @apply border-2 border-grape text-content bg-transparent;
+  }
+  .btn-outline:hover {
+    @apply hover:bg-transparent hover:border-content;
+  }
+
+  .btn-outline-black {
+    @apply border-2 border-content text-primary bg-transparent;
+  }
+
+  /* ── Layout helpers ───────────────────────────────────────────────── */
+
+  .abs-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .abs-x {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .abs-y {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* ── Borders and dividers ─────────────────────────────────────────── */
+
+  .hairline {
+    @apply border-b-1 border-b-stroke-strong;
+  }
+
+  ._underline {
+    @apply border-b-3 border-b-stroke-strong pb-1 mb-4;
+  }
+
+  /* ── Surface ──────────────────────────────────────────────────────── */
+
+  ._shadow-box {
+    /* dark-only border: shadows don't separate surfaces on a dark page;
+       light rendering stays pixel-identical */
+    @apply bg-surface shadow-lg rounded-12 dark:border-1 dark:border-stroke;
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.5s ease;
+  opacity: 1;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  transition: all 0.5s ease;
+  opacity: 0;
+}

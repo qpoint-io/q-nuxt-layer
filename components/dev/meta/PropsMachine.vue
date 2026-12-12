@@ -33,7 +33,7 @@
         </div>
 
         <!-- Object -->
-        <div v-else-if="typeof val == 'object' " class="overflow-hidden overflow-ellipsis whitespace-nowrap max-w-[200px] _input-holder">
+        <div v-else-if="typeof val == 'object' " class="overflow-hidden text-ellipsis whitespace-nowrap max-w-[200px] _input-holder">
 
           <!-- Number : Range -->
           <div v-if="val.kind == 'range'" >

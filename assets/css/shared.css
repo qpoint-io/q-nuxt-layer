@@ -34,7 +34,7 @@
 
   input[type="radio"],
   input[type="checkbox"] {
-    @apply text-grape focus:outline-none ring-opacity-5;
+    @apply text-grape focus:outline-none;
   }
 
   input[type="radio"]:focus,

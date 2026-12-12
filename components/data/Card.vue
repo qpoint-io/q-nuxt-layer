@@ -34,7 +34,7 @@
     </div>
 
     <!-- Optional extra details -->
-    <div v-if="$slots.details" class="flex-grow flex items-center self-stretch bg-surface-sunken-subtle border-l-1 border-l-stroke rounded-tr-10 rounded-br-10 px-5 ">
+    <div v-if="$slots.details" class="grow flex items-center self-stretch bg-surface-sunken-subtle border-l-1 border-l-stroke rounded-tr-10 rounded-br-10 px-5 ">
       <slot name="details" />
     </div>
 

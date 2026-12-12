@@ -4,7 +4,7 @@
       <h3 class="font-bold text-content" :class="compact ? 'text-15' : 'text-16'">{{ title }}</h3>
       <span class="flex items-center gap-2 font-mono text-content-subtle" :class="compact ? 'text-11' : 'text-12'">
         <slot name="caption">{{ caption }}</slot>
-        <NuxtLink v-if="allTo" :to="allTo" class="ml-1 font-sans text-12 font-med text-primary">all →</NuxtLink>
+        <UxHostLink v-if="allTo" :to="allTo" class="ml-1 font-sans text-12 font-med text-primary">all →</UxHostLink>
       </span>
     </div>
 
@@ -20,17 +20,16 @@
         :class="compact ? 'pb-0.5' : 'pb-1 text-11'"
         :style="compact ? { fontSize: '10px', lineHeight: '14px' } : null"
       >{{ h }}</span>
-      <component
-        :is="rowTo ? NuxtLink : 'div'"
+      <UxHostLink
         v-for="(row, i) in shown" :key="rowKey(row)"
-        :to="rowTo ? rowTo(row) : undefined"
+        :to="rowTo ? rowTo(row) : undefined" fallback="div"
         class="contents group"
       >
         <slot name="row" :row="row" :border="rowBorder(i)" :clickable="!!rowTo" :compact="compact" />
         <div :class="[compact ? 'py-0.5' : 'py-1', rowBorder(i), rowTo ? 'cursor-pointer' : '']">
           <DataPercentBar :total="Number(row[barKey]) || 0" :percent="pct(Number(row[barKey]) || 0, barDenominator)" :compact="compact" />
         </div>
-      </component>
+      </UxHostLink>
     </div>
 
     <div v-if="!rows.length" class="text-content-subtle" :class="compact ? 'text-12' : 'text-13'">{{ empty }}</div>
@@ -87,7 +86,6 @@ const props = withDefaults(
   { rowCap: 10, expandCap: 50, compact: false },
 )
 
-const NuxtLink = resolveComponent('NuxtLink')
 const expanded = ref(false)
 const shown = computed(() => props.rows.slice(0, expanded.value ? props.expandCap : props.rowCap))
 const barDenominator = computed(

@@ -13,11 +13,11 @@
     </button>
     <template v-if="expanded && total > expandCap">
       <span class="h-3 w-px bg-stroke" />
-      <NuxtLink
+      <UxHostLink
         v-if="to"
         :to="to"
         class="font-med text-primary duration-300 hover:text-content hover:duration-0"
-      >View all {{ fmt(total) }} →</NuxtLink>
+      >View all {{ fmt(total) }} →</UxHostLink>
       <span v-else class="font-mono text-content-subtle">+{{ fmt(total - expandCap) }} more</span>
     </template>
   </div>

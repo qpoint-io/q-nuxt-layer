@@ -42,7 +42,7 @@ async function reparse() {
   if (text === props.rule) own.value = r.ok ? r.ast : undefined
 }
 onMounted(reparse)
-watch(() => [props.rule, props.ast], () => { if (import.meta.client) reparse() })
+watch(() => [props.rule, props.ast], () => { if (typeof window !== 'undefined') reparse() })
 
 const parts = computed(() => sentence(props.ast ?? own.value, props.context))
 </script>

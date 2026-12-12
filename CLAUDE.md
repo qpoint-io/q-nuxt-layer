@@ -79,6 +79,17 @@ Design c165 (2026-11-23): one rulekit rule as one string, written at three level
 
 `utils/rulekit/`: `engine.ts` (the bridge's protocol and `createEngine`), `inject.ts`, `useRule.ts` (the state behind any rule), `useCheck.ts` (the state behind a check: rule + record or a recorded trace → steps, why, reads), `deciding.ts` (the steps with the deciding path, a condition's reads and mismatch), `context.ts` and `case.ts` (the host's protocol), `operators.ts`, `chips.ts`, `words.ts`, `lint.ts`, `paint.ts`, `status.ts`, `builder.ts`, `filter.ts`, `useRuleFilter.ts`; and Kamal's `ast.ts`, `complete.ts`, `rule-model.ts`, `source-map.ts`, `highlight.ts`, ported unchanged from rulekit's `demo/src/lib` at `e463bae` (design's `scripts/c165-rulekit-check.mts` fails if they drift). Docs and demos: design's `/components/rule`.
 
+### Session (`components/session/`)
+
+Design c180: app.qpoint.io's sign-in, as looks only. The consumer owns the request (Firebase there, an Inertia form in qplane); nothing here routes, posts or names a host. Every optional part renders nothing when not given.
+
+| Component | Description |
+|-----------|-------------|
+| `SessionFrame` | The signed-out page: the Qpoint mark above a raised card on the sunken tone; `title` / `#title` heads the card; `#logo`, `#footer` |
+| `SessionSignIn` | The form: `v-model:email`, `v-model:password`, `v-model:remember` (checkbox only when bound), `errors` per field, `processing`, `sso`, `heading` ('Welcome Back'; '' omits), `submitLabel`; emits `submit`. `#oauth`, `#sign-up`, `#forgot` (each under an "or" rule), `#notice` |
+| `SessionOauth` | Provider buttons for `#oauth`: `providers` (none by default), `busy`, emits `select(provider)` |
+| `SessionOauthButton` | One "Sign in with …" button: `provider` (google, github, microsoft) picks mark and label; `busy`; `#image`, default slot |
+
 ### Icons (`components/icon/`)
 
 Auto-imported with the `Icon` prefix. `.ts` files use Vue render functions; `.vue` files use templates. Consumer projects can override any icon by defining a local component with the same name.
@@ -235,6 +246,33 @@ Canonical source: `tailwind.config.js`. fontSize replaces Tailwind defaults (at 
 - `components/` and `composables/` are explicitly registered via `components.dirs` and `imports.dirs`
 - `utils/` is not registered for auto-import by this config (Nuxt's own scan covers its top-level files); nested modules such as `utils/rulekit/` are imported explicitly through the `$layer` alias. Tailwind scans `utils/` too, since the Rule Kit's paint and status classes live there
 - Tailwind plugins (`@tailwindcss/forms`, `tailwindcss-animation-delay`) are dependencies (not devDeps) so they resolve from the package directory
+
+## Two Hosts: Nuxt and Inertia (design c180)
+
+The layer has two ways in. Nuxt apps (design, bob-wire, www, qdash) `extends` it, as before. A plain Vite app on Inertia (qplane) uses three entries:
+
+| Entry | What it does |
+|---|---|
+| `@qpoint-io/q-nuxt-layer/vite` | `qpointLayer({ app, css })`: finds components by name with Nuxt's own naming rules, auto-imports Vue's functions and the layer's composables, sets `$layer` and `~`, and on Tailwind 4 points each `<style>` block at the app's CSS entry. It goes **before** `tailwindcss()` in `plugins`. |
+| `@qpoint-io/q-nuxt-layer/inertia` | `app.use(layerInertia)`: links are Inertia Links, the path is the page's URL, navigation is an Inertia visit, and the saved light/dark choice is applied. |
+| `assets/css/tailwind4.css` | Tokens, the shared class rules, the theme beside Tailwind's own scales (`tailwind.coexist.config.js`), and the layer's files as a class source. No element rules. `tailwind4.base.css` adds those (body, input, select, label, the forms reset) for an app whose pages are the layer's. |
+
+**The rule for components:** never name a framework. No `NuxtLink`, `useRoute`, `useRouter`, `useHead`, `import.meta.client` or `import.meta.dev` in `components/`, `composables/` or `utils/`.
+
+| Need | Use |
+|---|---|
+| A link to a page | `<UxHostLink :to>` (`to` is a path or `{ path, query, hash }`; `fallback="div"` for an element that is only sometimes a link) |
+| The current path | `const { path, matches } = useHost()` |
+| Go to a page | `useHost().navigate(to)` |
+| Document head | `useHost().head({ title, link })` |
+| Client only | `typeof window !== 'undefined'` |
+| Dev only | `import.meta.env.DEV` |
+
+A host states its answers once as a `HostAdapter` (`composables/useHost.ts`): `plugins/host.ts` for Nuxt, `inertia/index.ts` for Inertia, and a plain `<a href>` when neither is installed.
+
+**Tailwind 3 and 4.** Nuxt consumers build on Tailwind 3, qplane on Tailwind 4, so the layer uses only utilities both accept: `shrink-0` and `grow` (not `flex-shrink-0`, `flex-grow`), `text-ellipsis` (not `overflow-ellipsis`), `bg-black/25` (not `bg-opacity-*`, `ring-opacity-*`).
+
+**Generated files.** `assets/css/tailwind4/{rules,base}.css` are cut from `shared.css` by `npm run css:tw4` (edit `shared.css`, then run it; `-- --check` fails when they are stale). `tokens/semantic.d.mts` is written by `npm run tokens`.
 
 ## Vue Export for Non-Nuxt Projects
 

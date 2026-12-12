@@ -111,7 +111,7 @@ const state = reactive({
   hasNav: false,
   navPinned: false,
   /** c104 layout: where the sub nav pins (its stickyTop). */
-  navTop: B.pinTop,
+  navTop: B.pinTop as number,
 })
 
 const lookOf = (mode: StickyBandMode): StickyBandMode => (mode === 'up' && !B.upRestyles ? 'down' : mode)

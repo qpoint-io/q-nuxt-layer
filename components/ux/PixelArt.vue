@@ -91,7 +91,7 @@ const art = computed(() => {
 
 const px = computed(() => (typeof props.size === 'number' ? `${props.size}px` : props.size))
 
-if (import.meta.dev) {
+if (import.meta.env.DEV) {
   watchEffect(() => {
     if (!raw.value) {
       console.warn(`[UxPixelArt] no art at assets/svgs/${props.name}.svg`)

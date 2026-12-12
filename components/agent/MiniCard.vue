@@ -148,7 +148,7 @@ const fileRows = computed(() => [
   { count: props.files.edit,  label: 'Edit' },
 ])
 
-if (import.meta.dev) {
+if (import.meta.env.DEV) {
   watchEffect(() => {
     const missing = ['folder', 'browser-frame', 'page', ...props.tools.items.map(i => i.icon)]
       .filter(name => !icon(name))

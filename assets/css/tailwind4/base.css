@@ -1,0 +1,41 @@
+/* GENERATED from shared.css by scripts/build-tailwind4-css.mjs. Do not edit: edit shared.css and run `npm run css:tw4`.
+   The shared element rules (body, input, select, label): for an app whose pages are the layer's. */
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-content;
+  }
+
+  /* Form elements — token-driven, flip under `.dark` automatically */
+  input[type="text"],
+  input[type="number"],
+  input[type="email"] {
+    @apply border-1 border-stroke-strong bg-surface text-content placeholder-content-subtle;
+  }
+
+  input[type="text"]:disabled {
+    @apply border-0 bg-surface/80;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    @apply text-grape focus:outline-none;
+  }
+
+  input[type="radio"]:focus,
+  input[type="checkbox"]:focus {
+    @apply text-grape focus:ring-0;
+  }
+
+  select {
+    @apply border-1 border-stroke-strong bg-surface text-content rounded-md;
+  }
+
+  label {
+    @apply select-none;
+  }
+}

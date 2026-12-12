@@ -112,7 +112,7 @@ const decorStyle = computed(() => {
   return `bottom: calc(100% + ${gap}px); width: ${width}%; ${decor.value.style}${nudge}`
 })
 
-if (import.meta.dev) {
+if (import.meta.env.DEV) {
   watchEffect(() => {
     if (!(props.state in BODIES)) {
       console.warn(`[AgentPawn] unknown state '${props.state}' (expected one of: ${Object.keys(BODIES).join(', ')}) — falling back to base body`)

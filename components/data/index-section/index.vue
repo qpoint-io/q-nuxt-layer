@@ -27,7 +27,7 @@
     <nav v-if="slots.links || links.length" class="mt-1 flex flex-wrap items-baseline gap-y-1 text-13 font-med" :aria-label="`${title} listings`" data-index-links>
       <slot name="links">
         <span v-for="(l, i) in links" :key="l.to" class="whitespace-nowrap">
-          <NuxtLink :to="l.to" class="text-primary hover:text-content">{{ l.label }}</NuxtLink>
+          <UxHostLink :to="l.to" class="text-primary hover:text-content">{{ l.label }}</UxHostLink>
           <span v-if="i < links.length - 1" class="mx-2 text-content-subtle" aria-hidden="true">·</span>
         </span>
       </slot>

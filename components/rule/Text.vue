@@ -58,7 +58,7 @@ async function reparse() {
   if (text === props.rule) own.value = r.ok ? r : undefined
 }
 onMounted(reparse)
-watch(() => [props.rule, props.tokens, props.parse], () => { if (import.meta.client) reparse() })
+watch(() => [props.rule, props.tokens, props.parse], () => { if (typeof window !== 'undefined') reparse() })
 
 // a trace step is a join (and/or) or a not when its span is such a node in the tree; everything else that
 // decides is a condition, tinted once (its field and value aren't tinted again)

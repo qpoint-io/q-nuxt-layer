@@ -36,6 +36,8 @@ export default defineNuxtConfig({
   // published-package consumers (don't rely on implicit layer plugin scan).
   plugins: [
     join(currentDir, 'plugins/theme.client.ts'),
+    // tells useHost / UxHostLink they are in a Nuxt app (design c180)
+    join(currentDir, 'plugins/host.ts'),
   ],
 
   alias: {

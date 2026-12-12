@@ -1,12 +1,12 @@
 <template>
   <div>
-    <NuxtLink
+    <UxHostLink
       v-if="backTo"
       :to="backTo"
       class="inline-flex items-center gap-2 text-13 font-semi text-content-subtle"
     >
       ‹ {{ backLabel }}
-    </NuxtLink>
+    </UxHostLink>
 
     <!-- content box: white card (bg-surface) on the sunken page ground -->
     <div class="mt-3 rounded-6 border border-stroke bg-surface p-6">

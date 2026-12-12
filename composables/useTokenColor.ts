@@ -34,7 +34,7 @@ function hexToChannels(hex: string): string {
 }
 
 function warnUnknownRole(role: string) {
-  if (import.meta.dev) console.warn(
+  if (import.meta.env.DEV) console.warn(
     `[useTokenColor] unknown token role '${role}' — valid roles: ${Object.keys(semantic).join(', ')}`
   )
 }

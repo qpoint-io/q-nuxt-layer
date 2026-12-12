@@ -2,8 +2,8 @@
   <!-- One frame; the user and the endpoint are two columns inside it, split by a hairline. -->
   <div class="grid grid-cols-1 overflow-hidden rounded-12 border border-stroke bg-surface" :class="both ? 'md:grid-cols-2' : ''">
     <!-- ── User: the person this install / endpoint belongs to ── -->
-    <component
-      :is="userTo ? NuxtLink : 'div'" v-if="only !== 'host'" :to="userTo || undefined"
+    <UxHostLink
+      v-if="only !== 'host'" :to="userTo || undefined" fallback="div"
       class="block min-w-0 px-5 py-4 no-underline" :class="userTo ? 'group hover:bg-surface-sunken' : ''"
     >
       <div class="mb-3 text-11 uppercase tracking-wide text-content-subtle">{{ userLabel }}</div>
@@ -19,11 +19,11 @@
         </div>
       </div>
       <div v-else class="text-16 font-bold text-content-subtle">{{ emptyUser }}</div>
-    </component>
+    </UxHostLink>
 
     <!-- ── Endpoint: the machine it runs on ── -->
-    <component
-      :is="hostTo ? NuxtLink : 'div'" v-if="only !== 'user'" :to="hostTo || undefined"
+    <UxHostLink
+      v-if="only !== 'user'" :to="hostTo || undefined" fallback="div"
       class="block min-w-0 px-5 py-4 no-underline"
       :class="[hostTo ? 'group hover:bg-surface-sunken' : '', both ? 'border-t border-stroke md:border-l md:border-t-0' : '']"
     >
@@ -35,7 +35,7 @@
           <div class="text-12 text-content-subtle">OS {{ os || '—' }}</div>
         </div>
       </div>
-    </component>
+    </UxHostLink>
   </div>
 </template>
 
@@ -75,7 +75,6 @@ const props = withDefaults(defineProps<{
   emptyUser: 'unattributed',
 })
 
-const NuxtLink = resolveComponent('NuxtLink')
 const both = computed(() => !props.only)
 const displayName = computed(() => props.name || (props.email ? props.email.split('@')[0] : ''))
 </script>

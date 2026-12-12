@@ -1,10 +1,10 @@
 <template>
-  <NuxtLink
+  <UxHostLink
     :to="to"
     class="text-14 font-med text-primary no-underline hover:text-content mb-4 inline-block"
   >
     &larr; <slot />
-  </NuxtLink>
+  </UxHostLink>
 </template>
 
 <script setup>

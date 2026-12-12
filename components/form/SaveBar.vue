@@ -1,6 +1,6 @@
 <template>
 <div v-if="dirty"
-  class="-bottom-12 bg-opacity-[95%] z-[9] pt-4"
+  class="-bottom-12 z-[9] pt-4"
   :class="{ 'sticky border-primary/20 border-2 rounded-12 p-4 bg-surface/90': floating}"
 >
   <div  class="flex justify-between gap-px16">

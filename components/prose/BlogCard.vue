@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink
+  <UxHostLink
     :to="`/blog/${post.slug}`"
     class="flex flex-col text-content rounded-0 border-b border-b-stroke py-3 overflow-hidden cursor-pointer group hover:rounded-lg hover:text-grape-500 transition-all duration-200"
   >
@@ -11,7 +11,7 @@
       :publishDate="formattedDate(post.date)"
       :img="post.authorImage"
     />
-  </NuxtLink>
+  </UxHostLink>
 </template>
 
 <script setup>

@@ -35,9 +35,9 @@
             :key="index"
             class="flex items-baseline gap-2"
           >
-            <NuxtLink v-if="crumb.to" :to="crumb.to" class="text-content-muted hover:text-content">
+            <UxHostLink v-if="crumb.to" :to="crumb.to" class="text-content-muted hover:text-content">
               {{ crumb.title }}
-            </NuxtLink>
+            </UxHostLink>
             <span v-else class="text-content-muted">{{ crumb.title }}</span>
             <div class="text-content-subtle">/</div>
           </div>

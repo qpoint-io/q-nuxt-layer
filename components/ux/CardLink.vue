@@ -1,12 +1,12 @@
 <template>
-  <NuxtLink
+  <UxHostLink
     v-if="to"
     :to="to"
     :external="external"
     class="block p-6 bg-surface rounded-12 border border-stroke hover:border-primary/50 no-underline transition-colors"
   >
     <slot />
-  </NuxtLink>
+  </UxHostLink>
   <div
     v-else
     class="block p-6 bg-surface rounded-12 border border-stroke"

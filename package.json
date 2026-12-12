@@ -2,19 +2,32 @@
   "name": "@qpoint-io/q-nuxt-layer",
   "version": "0.9.42",
   "type": "module",
-  "description": "Qpoint design system — shared components, tokens, and CSS via Nuxt Layer",
+  "description": "Qpoint design system — shared components, tokens, and CSS, for Nuxt (a layer) and for plain Vite apps",
   "repository": {
     "type": "git",
     "url": "https://github.com/qpoint-io/q-nuxt-layer.git"
   },
   "main": "./nuxt.config.ts",
   "scripts": {
-    "tokens": "node tokens/build.mjs"
+    "tokens": "node tokens/build.mjs",
+    "css:tw4": "node scripts/build-tailwind4-css.mjs"
   },
   "exports": {
     ".": "./nuxt.config.ts",
     "./vue": "./vue/index.js",
-    "./vue/dev-controls": "./vue/dev-controls/index.js"
+    "./vue/dev-controls": "./vue/dev-controls/index.js",
+    "./vite": {
+      "types": "./vite/index.d.mts",
+      "default": "./vite/index.mjs"
+    },
+    "./inertia": "./inertia/index.ts",
+    "./tailwind.config.js": "./tailwind.config.js",
+    "./tailwind.coexist.config.js": "./tailwind.coexist.config.js",
+    "./assets/*": "./assets/*",
+    "./composables/*": "./composables/*",
+    "./utils/*": "./utils/*",
+    "./tokens/*": "./tokens/*",
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -27,13 +40,17 @@
     "assets/",
     "tokens/",
     "tailwind.config.js",
+    "tailwind.coexist.config.js",
     "nuxt.config.ts",
-    "vue/"
+    "vue/",
+    "vite/",
+    "inertia/"
   ],
   "dependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@tailwindcss/forms": "^0.5.7",
     "highlight.js": "^11.12.0",
+    "scule": "^1.3.0",
     "tailwindcss-animation-delay": "^2.0.2"
   },
   "devDependencies": {
@@ -43,15 +60,30 @@
   },
   "peerDependencies": {
     "@headlessui/vue": "^1.7.23",
+    "@inertiajs/vue3": "^3.0.0",
     "chart.js": "^4.0.0",
     "nuxt": "^4.0.0",
+    "unplugin-auto-import": ">=19.0.0",
+    "unplugin-vue-components": ">=28.0.0",
     "vue-chartjs": "^5.0.0"
   },
   "peerDependenciesMeta": {
     "@headlessui/vue": {
       "optional": true
     },
+    "@inertiajs/vue3": {
+      "optional": true
+    },
     "chart.js": {
+      "optional": true
+    },
+    "nuxt": {
+      "optional": true
+    },
+    "unplugin-auto-import": {
+      "optional": true
+    },
+    "unplugin-vue-components": {
       "optional": true
     },
     "vue-chartjs": {

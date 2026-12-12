@@ -28,9 +28,8 @@
        border stands in for the shadow in dark mode, where shadows don't
        separate surfaces. In a group the padding insets the subgrid, so value
        rows still align and the cards in a row share one height. -->
-  <component
-    :is="linked ? NuxtLink : 'div'"
-    :to="linked ? to : undefined"
+  <UxHostLink
+    :to="linked ? to : undefined" fallback="div"
     class="min-w-0 text-content"
     :class="[group ? (alignFooters ? 'grid row-span-5 grid-rows-subgrid' : 'grid row-span-4 grid-rows-subgrid') : 'block w-full', linked ? 'cursor-pointer hover:text-primary' : '', isCard ? 'rounded-12 bg-surface dark:border dark:border-stroke' : '']"
     :style="[group ? { marginTop: `${group.rowGap}px` } : {}, isCard ? CARD_STYLE : {}]"
@@ -94,7 +93,7 @@
     <!-- alignFooters: an empty footer cell so the subgrid still spans the
          group's 5 rows -->
     <div v-if="alignFooters" />
-  </component>
+  </UxHostLink>
 </template>
 
 <script setup>
@@ -123,7 +122,6 @@ const VALUE_SIZE = 20
 // Unlike DataMachine (a div + router.push, because its title slots host
 // controls), a micro has no interactive content, so the whole card can be a
 // real link: keyboard focus, middle-click and prefetch come with it.
-const NuxtLink = resolveComponent('NuxtLink')
 const linked = computed(() => !!props.to && props.to !== '_none_')
 
 const hasVal = computed(() => props.val !== undefined)

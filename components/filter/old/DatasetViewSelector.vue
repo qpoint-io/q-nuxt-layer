@@ -28,7 +28,7 @@
           leave-to-class="opacity-0">
           <ListboxOptions class="absolute left-0 z-10 mt-2 min-w-[200px] origin-top-right divide-y
                   divide-gray-200 overflow-hidden rounded-md bg-white shadow-lg ring-1
-                  ring-black ring-opacity-5 focus:outline-none">
+                  ring-black/5 focus:outline-none">
             <ListboxOption as="template" v-for="option in options" :key="option.id ?? 'none'" :value="option"
               v-slot="{ active, selected }">
               <li

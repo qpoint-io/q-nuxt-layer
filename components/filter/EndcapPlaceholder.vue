@@ -10,5 +10,5 @@
 // Relative asset import, not the ~/ Nuxt alias — ~/assets/... doesn't
 // reliably resolve when this layer is consumed by another project (or
 // under Vitest), same reasoning as integration/Logo.vue and agent/Pawn.vue.
-import filterEndcap from '~/assets/svgs/filter/filter.svg'
+import filterEndcap from '../../assets/svgs/filter/filter.svg'
 </script>

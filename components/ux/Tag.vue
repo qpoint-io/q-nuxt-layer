@@ -1,6 +1,6 @@
 <template>
   <div class=" bg-primary/25 px-4 rounded-full inline-flex gap-2 max-h-[24px] items-center max-w-[300px]" :class="{'bg-signal-error': warn}">
-    <div class="overflow-hidden overflow-ellipsis whitespace-nowrap ">
+    <div class="overflow-hidden text-ellipsis whitespace-nowrap ">
       <slot />
     </div>
     <div v-if="!noX" class="group p-1 rounded-4 -mr-1  cursor-pointer">

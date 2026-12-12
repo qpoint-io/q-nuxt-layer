@@ -111,13 +111,13 @@ const emit = defineEmits(['detailsOpen', 'detailsClose'])
 const el = ref(null)
 const isOpen = ref(false)
 const contentChanged = ref(0)
+const host = useHost()
 
 // Handle Click
 const onClick = () => {
   // If this is a url, then don't toggle, just goto the page
   if (props.to !== null) {
-    const nuxtRouter = useRouter()
-    nuxtRouter.push(props.to)
+    host.navigate(props.to)
 
     return
   }

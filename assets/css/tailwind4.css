@@ -1,0 +1,22 @@
+/* The layer's CSS entry for a Tailwind 4 app (design c180). After Tailwind:
+
+     @import 'tailwindcss';
+     @import '@qpoint-io/q-nuxt-layer/assets/css/tailwind4.css';
+
+   It brings the tokens (--qp-*), the shared class rules, the layer's theme
+   beside Tailwind's own scales (tailwind.coexist.config.js), and the layer's
+   files as a source of class names. It sets no element rules, so the app's
+   existing pages keep their look. For those (body, input, select, label and
+   the forms reset the layer's inputs are drawn on), also import
+   tailwind4.base.css.
+
+   Nuxt consumers use shared.css, on Tailwind 3. */
+
+@import './tokens.css';
+@import './tailwind4/rules.css';
+
+@config '../../tailwind.coexist.config.js';
+
+@source '../../components';
+@source '../../composables';
+@source '../../utils';

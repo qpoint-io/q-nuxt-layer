@@ -1,0 +1,14 @@
+/* The layer's element rules for a Tailwind 4 app (design c180): the page's
+   background and ink, text inputs, selects, labels, and the forms reset.
+   Import it after tailwind4.css, once the app's pages are the layer's:
+
+     @import '@qpoint-io/q-nuxt-layer/assets/css/tailwind4.base.css';
+
+   These rules reach every element of their kind on the page, which is why
+   they are not part of tailwind4.css. */
+
+@plugin '@tailwindcss/forms' {
+  strategy: base;
+}
+
+@import './tailwind4/base.css';

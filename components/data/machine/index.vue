@@ -186,11 +186,11 @@ const hasVal = computed(() => props.val !== undefined)
 // theme-reactive sparkline ink (SVG chart — needs a resolved color)
 const sparkInk = useTokenColor('primary')
 
-const router = useRouter()
+const host = useHost()
 
 const onClick = () => {
   if (props.to !== '_none_') {
-    router.push(props.to)
+    host.navigate(props.to)
   }
 }
 </script>

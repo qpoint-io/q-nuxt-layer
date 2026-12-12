@@ -43,12 +43,12 @@ const props = defineProps({
 // theme-reactive sparkline ink (canvas chart — needs a resolved color)
 const sparkInk = useTokenColor('primary')
 
-// use the router
-const router = useRouter()
+// the host app's navigation (Nuxt's router, an Inertia visit)
+const host = useHost()
 
 const onClick = ()=>{
   if(props.to !== '_none_'){
-    router.push(props.to)
+    host.navigate(props.to)
   }
 }
 
