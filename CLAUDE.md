@@ -341,6 +341,14 @@ consumer repo.
 - The registry install is **not used for local dev** when `NUXT_LOCAL_LAYER=1` is set — layer changes are live via HMR; the published version matters for CI/production builds and TypeScript resolution
 - A stale `components/.nuxt/` or `components/node_modules/` dir will get packed into the publish (the `files` whitelist ships `components/` wholesale) — delete them if they appear
 
+### Migration notes — v0.9.43 (design c180: a second entry for Vite apps, the host adapter, the session components, 2026-12-12)
+
+- **Nuxt consumers: no change required.** `plugins/host.ts` installs the Nuxt answers, so every component that linked or read the route behaves as before.
+- **New `useHost()` and `UxHostLink`.** Components no longer name `NuxtLink`, `useRoute`, `useRouter` or `useHead`. New layer components do the same: see "Host adapter" above. `UxLink` (the styled text link) is unchanged.
+- **New entries for a Vite app** (the console, qplane, on Inertia and Tailwind 4): `@qpoint-io/q-nuxt-layer/vite` (`qpointLayer({ app, css })`, placed before `tailwindcss()`), `/inertia` (the host adapter), `assets/css/tailwind4.css` and the opt-in `tailwind4.base.css`, and `tailwind.coexist.config.js`. `npm run css:tw4` rebuilds the two CSS files after a token or `shared.css` change.
+- **Utilities Tailwind 4 removed were rewritten** to forms both versions accept (`bg-opacity-*`, `flex-shrink`, `flex-grow`, `overflow-ellipsis`). The look under Tailwind 3 is the same.
+- **New `SessionFrame`, `SessionSignIn`, `SessionOauth`, `SessionOauthButton`** (`components/session/`): app.qpoint.io's sign-in card without its auth. The consumer owns the request.
+
 ### Migration notes — v0.9.42 (design c177 command palette, 2026-12-05)
 
 - **New `UxCommandPalette`, `UxCommandPanel`, `UxCommand` and `useCommands()`.** Mount one `<UxCommandPalette />` per app (design: `app.vue`, inside `<ClientOnly>`). A page offers a command with `<UxCommand text="Show Fidelity Slider" @command-triggered="…" />`, or `useCommands().register([...])` and `onCommand(fn)` in script. ⌘K / Ctrl+K opens it on every page; a command's `shortcut` (`'mod+shift+f'`, `mod` = ⌘ on a Mac, Ctrl elsewhere) runs it while the palette is closed. Nothing changes for apps that don't mount it.

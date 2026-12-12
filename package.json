@@ -1,6 +1,6 @@
 {
   "name": "@qpoint-io/q-nuxt-layer",
-  "version": "0.9.42",
+  "version": "0.9.43",
   "type": "module",
   "description": "Qpoint design system — shared components, tokens, and CSS, for Nuxt (a layer) and for plain Vite apps",
   "repository": {
