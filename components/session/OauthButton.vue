@@ -2,11 +2,12 @@
      app.qpoint.io's UxOauthBtn: full width, the provider's mark at the left
      edge, the label centred. `provider` (google, github, microsoft) picks the
      mark and the label; the default slot replaces the label, #image the mark.
-     `busy` spins in place of the mark and ignores clicks. It is type="button":
+     `busy` spins in place of the mark and disables the button. It is type="button":
      the consumer starts the provider's flow on click. -->
 <template>
   <button
     type="button"
+    :disabled="busy"
     :class="[
       'relative h-12 w-full rounded-lg border-2 border-stroke bg-surface text-16 text-content hover:border-primary',
       busy ? 'pointer-events-none' : '',

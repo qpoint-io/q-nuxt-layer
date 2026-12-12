@@ -115,7 +115,8 @@ This is a [Nuxt Layer](https://nuxt.com/docs/guide/going-further/layers). When a
 
 ## Peer Dependencies
 
-- `nuxt` ^4.0.0 (required)
+The host's own packages are not declared as peers, because GitHub Packages drops the "optional" mark and npm would then install all of them into every consumer. A Nuxt app needs `nuxt` ^4. A Vite app needs `unplugin-vue-components` and `unplugin-auto-import` (for `@qpoint-io/q-nuxt-layer/vite`) and, on Inertia, `@inertiajs/vue3` ^3.
+
 - `@headlessui/vue` ^1.7.23 (optional — needed only if using UxModal)
 - `chart.js` ^4.0.0 (optional — needed only if using chart components)
 - `vue-chartjs` ^5.0.0 (optional — needed only if using chart components)

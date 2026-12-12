@@ -341,6 +341,11 @@ consumer repo.
 - The registry install is **not used for local dev** when `NUXT_LOCAL_LAYER=1` is set — layer changes are live via HMR; the published version matters for CI/production builds and TypeScript resolution
 - A stale `components/.nuxt/` or `components/node_modules/` dir will get packed into the publish (the `files` whitelist ships `components/` wholesale) — delete them if they appear
 
+### Migration notes — v0.9.44 (design c180: the host's packages are no longer peers, 2026-12-12)
+
+- **`nuxt`, `@inertiajs/vue3`, `unplugin-auto-import` and `unplugin-vue-components` are not peer dependencies any more.** GitHub Packages drops `peerDependenciesMeta` from what it serves, so 0.9.43's optional peers were installed into every consumer on a fresh resolve (Inertia into a Nuxt site, Nuxt into the console). Each host installs its own; README § Peer Dependencies lists them. No consumer change required; a consumer that took 0.9.43 can drop the extra packages by re-resolving.
+- **Fix: a busy `SessionOauthButton` is disabled**, so the keyboard cannot press it either (it only ignored the mouse).
+
 ### Migration notes — v0.9.43 (design c180: a second entry for Vite apps, the host adapter, the session components, 2026-12-12)
 
 - **Nuxt consumers: no change required.** `plugins/host.ts` installs the Nuxt answers, so every component that linked or read the route behaves as before.

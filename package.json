@@ -1,6 +1,6 @@
 {
   "name": "@qpoint-io/q-nuxt-layer",
-  "version": "0.9.43",
+  "version": "0.9.44",
   "type": "module",
   "description": "Qpoint design system — shared components, tokens, and CSS, for Nuxt (a layer) and for plain Vite apps",
   "repository": {
@@ -60,30 +60,14 @@
   },
   "peerDependencies": {
     "@headlessui/vue": "^1.7.23",
-    "@inertiajs/vue3": "^3.0.0",
     "chart.js": "^4.0.0",
-    "nuxt": "^4.0.0",
-    "unplugin-auto-import": ">=19.0.0",
-    "unplugin-vue-components": ">=28.0.0",
     "vue-chartjs": "^5.0.0"
   },
   "peerDependenciesMeta": {
     "@headlessui/vue": {
       "optional": true
     },
-    "@inertiajs/vue3": {
-      "optional": true
-    },
     "chart.js": {
-      "optional": true
-    },
-    "nuxt": {
-      "optional": true
-    },
-    "unplugin-auto-import": {
-      "optional": true
-    },
-    "unplugin-vue-components": {
       "optional": true
     },
     "vue-chartjs": {
