@@ -4,7 +4,8 @@
       <!-- the ribbon is a touch bigger than the pill and its tail hangs over the lower edge; z-0 keeps it over the
            rows below but under a sticky table header (UxTableListHeader is z-1 / z-2) -->
       <PolicyRibbonMark faded class="relative z-0 w-auto shrink-0" :style="ribbon" />
-      <span class="truncate font-semi text-content" :class="s.name" :title="title"><slot /></span>
+      <!-- the pill stays a light grape in dark mode, so its name stays dark (c185) -->
+      <span class="truncate font-semi text-content dark:text-grape-900" :class="s.name" :title="title"><slot /></span>
     </span>
     <span v-if="scope" class="flex shrink-0 items-center border-l border-primary/30 bg-grape-100 font-bold text-primary" :class="[s.scope, st ? '' : 'rounded-r-full']">{{ scope }}</span>
     <span v-if="st" class="flex shrink-0 items-center rounded-r-full border-l border-primary/30 font-bold" :class="[s.scope, st.cls]">{{ st.label }}</span>

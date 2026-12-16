@@ -153,6 +153,7 @@ Table-cell building blocks for policy-enforcement UIs (extracted from design's c
 | Component | Description |
 |-----------|-------------|
 | `PolicySummaryCell` | Toggle + name + description + Details link + Beta pill (left table column) |
+| `PolicyModeSelect` | A policy's mode in one line: on/off switch + Observe / Enforce with icons; `inactive` (`disabled` greyed · `hidden`), `selection` (`pill` · `underline`), `size`, `bordered`, `enforceable`; value stays `off` · `observe` · `enforce` (design c185) |
 | `PolicyValueSelect` | Value set at this cascade level: minimal select (UxSimpleSelect) + Config.. + optional ✕ (`deletable` → `delete`); compose ⊕ outside |
 | `PolicyOverrideStack` | Inherited cascade value: purple label + dashed "+ Override" button |
 | `PolicyCoverageCell` | Framework coverage cell: Required + ✔ Active / red ! Required / dash |
@@ -340,6 +341,11 @@ consumer repo.
 
 - The registry install is **not used for local dev** when `NUXT_LOCAL_LAYER=1` is set — layer changes are live via HMR; the published version matters for CI/production builds and TypeScript resolution
 - A stale `components/.nuxt/` or `components/node_modules/` dir will get packed into the publish (the `files` whitelist ships `components/` wholesale) — delete them if they appear
+
+### Migration notes — v0.9.45 (PolicyModeSelect, 2026-12-16)
+
+- **New `PolicyModeSelect`** (`policy/ModeSelect.vue`) with two icons, `observe` and `enforce` (design c185): a policy's on/off switch with Observe / Enforce beside it. The value is still `off` · `observe` · `enforce`. Additive.
+- **Fix:** `PolicyTag`'s name stays dark in dark mode; it was near-white on the light pill.
 
 ### Migration notes — v0.9.44 (design c180: the host's packages are no longer peers, 2026-12-12)
 
